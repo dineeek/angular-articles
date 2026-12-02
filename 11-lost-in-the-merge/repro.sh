@@ -61,6 +61,19 @@ step 'cat page.html'
 step 'git log --oneline -- page.html'
 step 'git log --oneline -S"new-popover" -- page.html'
 step 'git log --oneline -m -S"new-popover" -- page.html'
+step 'git log --oneline --remerge-diff -S"new-popover" -- page.html'
 step 'git show --remerge-diff HEAD -- page.html'
 step "git diff $merge^1 $merge -- page.html"
 step "git diff $merge^2 $merge -- page.html"
+
+git checkout -q main
+printf '<footer/>\n' > footer.html
+git add footer.html
+tick
+git commit -qm 'feature: add footer'
+
+git checkout -q upgrade
+tick
+git merge -q --no-ff -m 'merge main into upgrade again' main
+
+step 'git log --oneline --merges --remerge-diff'

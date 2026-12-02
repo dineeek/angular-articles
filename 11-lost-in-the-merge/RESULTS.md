@@ -18,6 +18,8 @@ All commands run from `11-lost-in-the-merge/` unless the command starts with `co
 
 Command: `./repro.sh`. Every run creates a new demo repo under `/tmp/angular-articles-11/` (or the folder you pass) and deletes nothing. Dates and author are fixed, so two runs printed the same output apart from the demo path.
 
+The `git log --remerge-diff -S` step and the clean merge at the end were measured on 2026-11-24 and again on 2026-12-02, with the same git version and the same output.
+
 ```text
 git version 2.45.0
 demo repo: /tmp/angular-articles-11/demo.PIuyLI
@@ -48,6 +50,31 @@ $ git log --oneline -S"new-popover" -- page.html
 $ git log --oneline -m -S"new-popover" -- page.html
 1135a2a (from 74bd856) merge main into upgrade
 74bd856 feature: add popover
+
+$ git log --oneline --remerge-diff -S"new-popover" -- page.html
+1135a2a merge main into upgrade
+diff --git a/page.html b/page.html
+remerge CONFLICT (content): Merge conflict in page.html
+index 7c63593..1ce2b06 100644
+--- a/page.html
++++ b/page.html
+@@ -1,7 +1,2 @@
+ line1
+-<<<<<<< 66bc4db (upgrade side)
+ <old-template upgraded/>
+-=======
+-<old-template/>
+-<new-popover/>
+->>>>>>> 74bd856 (feature: add popover)
+74bd856 feature: add popover
+diff --git a/page.html b/page.html
+index d2924ea..563b039 100644
+--- a/page.html
++++ b/page.html
+@@ -1,2 +1,3 @@
+ line1
+ <old-template/>
++<new-popover/>
 
 $ git show --remerge-diff HEAD -- page.html
 commit 1135a2a0ff832eb1eb0026b05ce2ea01d2b8bfe6
@@ -83,6 +110,23 @@ index 563b039..1ce2b06 100644
 -<old-template/>
 -<new-popover/>
 +<old-template upgraded/>
+
+$ git log --oneline --merges --remerge-diff
+8c34e93 merge main into upgrade again
+1135a2a merge main into upgrade
+diff --git a/page.html b/page.html
+remerge CONFLICT (content): Merge conflict in page.html
+index 7c63593..1ce2b06 100644
+--- a/page.html
++++ b/page.html
+@@ -1,7 +1,2 @@
+ line1
+-<<<<<<< 66bc4db (upgrade side)
+ <old-template upgraded/>
+-=======
+-<old-template/>
+-<new-popover/>
+->>>>>>> 74bd856 (feature: add popover)
 ```
 
 | Check | Result | Pass |
@@ -90,9 +134,11 @@ index 563b039..1ce2b06 100644
 | `git log -- page.html` hides the merge and the feature commit | Lists only `upgrade side` and `base` | pass |
 | `git log -S"new-popover"` hides the merge | Prints nothing | pass |
 | `git log -m -S"new-popover"` shows the merge and the feature commit | Prints both. The merge line says `(from 74bd856)`: git diffed it against the second parent | pass |
+| `git log --remerge-diff -S"new-popover"` finds the merge without `-m` | Prints the merge with the conflict and the dropped `<new-popover/>`, then the feature commit | pass |
 | `git show --remerge-diff` shows the conflict fix dropping main's lines | Shows `<new-popover/>` removed from the conflict | pass |
 | `git diff M^1 M` | Empty. The merge changed nothing on the upgrade side, so a review of the branch diff shows nothing | pass |
 | `git diff M^2 M` | Shows `<new-popover/>` as removed: what main had that the merge result lacks | pass |
+| `git log --merges --remerge-diff` checks every merge at once | The clean merge prints only its header line. The conflicted merge shows `<new-popover/>` removed | pass |
 | Safe to rerun | Second run created a new folder, output identical apart from the path | pass |
 
 The `|\` and `|/` lines carry two trailing spaces in the raw output. They are trimmed above.

@@ -10,7 +10,7 @@ The code in `cases/` is invented: a bookshop admin area. `src/` is the generated
 
 | Path | What it shows |
 |-|-|
-| `repro.sh` | A merge that keeps one side of a conflict and drops a line from main. Prints the `git log`, `git show --remerge-diff` and `git diff` commands that find it |
+| `repro.sh` | A merge that keeps one side of a conflict and drops a line from main, then a clean merge. Prints the `git log`, `git show --remerge-diff` and `git diff` commands that find the dropped line |
 | `cases/broken/` | Four shapes a bad merge leaves behind: a signal read without `()`, a method called by an old name, outputs bound under old names, a guard that lost its ownership check |
 | `cases/fixed/` | The same components, repaired |
 | `cases/tsconfig.*.json` | Compiler settings to compare: `strictTemplates` on and off, TypeScript `strict` on and off |
@@ -36,7 +36,8 @@ node scripts/find-template-mismatches.ts src      # 0 hits
 ## What to take away
 
 - Review a conflicted merge with three commands: `git show --remerge-diff <merge>`, `git diff <merge>^1 <merge> -- <path>` and `git diff <merge>^2 <merge> -- <path>`.
-- `git log -S"<text>" -- <path>` skips merges. Add `-m` to see them.
+- `git log -S"<text>" -- <path>` skips merges. Add `-m` to see them, or `--remerge-diff` to also see the conflict and how the merge resolved it.
+- To check many merges at once, run `git log --merges --remerge-diff`. A merge that git finished without conflicts or manual edits prints only its header.
 - A JIT build (`aot: false`) did not catch these template errors, even with `strictTemplates: true`.
 - With `strictTemplates: true`, a binding to an output the child no longer has still compiles. Angular treats it as a DOM event.
 - A dropped `[input]` binding with a literal value leaves no trace in the template or the class. Neither does a guard that lost a condition. Only a test of the denied case catches that.
