@@ -1,6 +1,6 @@
 # 19: split a signalStore into features
 
-Companion code for the article [Three ways to split a signalStore across files. Two of them fail in the compiler or the linter](https://medium.com/@dineeek/three-ways-to-split-a-signalstore-across-files-adadfc89a376).
+Companion code for the article [Three ways to split a signalStore across files. With two features in one store, two of them can fail in the compiler or the linter](https://medium.com/@dineeek/three-ways-to-split-a-signalstore-across-files-adadfc89a376).
 It reuses `withCallState` from
 [07-call-state-feature](../07-call-state-feature/README.md).
 

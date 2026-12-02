@@ -136,7 +136,7 @@ index 7c63593..1ce2b06 100644
 | `git log -m -S"new-popover"` shows the merge and the feature commit | Prints both. The merge line says `(from 74bd856)`: git diffed it against the second parent | pass |
 | `git log --remerge-diff -S"new-popover"` finds the merge without `-m` | Prints the merge with the conflict and the dropped `<new-popover/>`, then the feature commit | pass |
 | `git show --remerge-diff` shows the conflict fix dropping main's lines | Shows `<new-popover/>` removed from the conflict | pass |
-| `git diff M^1 M` | Empty. The merge changed nothing on the upgrade side, so a review of the branch diff shows nothing | pass |
+| `git diff M^1 M` | Empty. The merge changed nothing on the upgrade side, so a review of the merge commit's diff shows nothing | pass |
 | `git diff M^2 M` | Shows `<new-popover/>` as removed: what main had that the merge result lacks | pass |
 | `git log --merges --remerge-diff` checks every merge at once | The clean merge prints only its header line. The conflicted merge shows `<new-popover/>` removed | pass |
 | Safe to rerun | Second run created a new folder, output identical apart from the path | pass |

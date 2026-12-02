@@ -238,7 +238,7 @@ Status: pass.
 ### 8. The three failing routes from 07
 
 Measured in [07-call-state-feature/RESULTS.md, check 10](../07-call-state-feature/RESULTS.md#10-splitting-a-store).
-The runner here compiles the same 07 files again, now also with `strict: true`, which 07 did not use.
+The runner here compiles the same 07 files again, with `strict` on and with `strict` off. 07 ran with the TypeScript 6 default, which is strict.
 
 | Route | 07 file | Result here |
 |-|-|-|
@@ -274,8 +274,8 @@ Status: pass. The three results hold in strict and non-strict mode.
    the old data, while a direct `loadRoles()` for the same user keeps it on screen. Specs: "drops the
    old roles and profile while another user loads" and "keeps the old roles on screen while a refresh
    for the same user loads".
-5. A reaction typed with the public store type cannot call `patchState`. The public type is a
-   read-only `StateSource`, and `patchState` needs a `WritableStateSource`:
+5. A reaction typed with the public store type cannot call `patchState`. With the default
+   `protectedState`, the public type is a read-only `StateSource`, and `patchState` needs a `WritableStateSource`:
 
    ```
    19-split-store-features/experiments/reaction/patch-public-store.ts(5,14): error TS2345: Argument of type '{ users: Signal<User[]>; ... } & StateSource<...>' is not assignable to parameter of type 'WritableStateSource<{ users: User[]; ... }>'.
