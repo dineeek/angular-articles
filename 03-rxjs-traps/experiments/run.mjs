@@ -82,7 +82,7 @@ function testResults(output) {
   const lines = output.split('\n')
 
   lines.forEach((line, index) => {
-    const match = line.match(/^\s*([✓×])\s+rxjs-traps\s+\S+ > (.+?)(?: \d+ms)?$/)
+    const match = line.match(/^\s*([✓×])\s+\|?rxjs-traps\|?\s+\S+ > (.+?)(?: \d+ms)?$/)
 
     if (!match) {
       return
