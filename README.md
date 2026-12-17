@@ -15,6 +15,7 @@ All code here is invented for the articles. Names, domains and data are made up.
 | [`08-server-has-final-say`](08-server-has-final-say) | When server validation rejects a change, return to the last accepted state (publishes 22 Dec 2026) |
 | [`11-lost-in-the-merge`](11-lost-in-the-merge) | [How one merge deleted shipped features and every check stayed green](https://medium.com/@dineeek/how-one-merge-deleted-shipped-features-and-every-check-stayed-green-7af06a88b572) |
 | [`19-split-store-features`](19-split-store-features) | [Three ways to split a signalStore across files. With two features in one store, two of them can fail in the compiler or the linter](https://medium.com/@dineeek/three-ways-to-split-a-signalstore-across-files-adadfc89a376) |
+| [`20-where-to-create-a-resource`](20-where-to-create-a-resource) | Where to create an Angular resource: component, service or store (publishes 5 Jan 2027) |
 
 ## Run it
 
