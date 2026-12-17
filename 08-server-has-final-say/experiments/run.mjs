@@ -117,7 +117,7 @@ function runSpecs(name) {
     { cwd: dirname(projectDir), encoding: 'utf8' },
   )
   const output = `${result.stdout}${result.stderr}`.replace(/\x1b\[[0-9;]*m/g, '')
-  const failed = [...output.matchAll(/^\s*×\s+server-validation\s+\S+ > (.+?)(?: \d+ms)?$/gm)]
+  const failed = [...output.matchAll(/^\s*×\s+\|?server-validation\|?\s+\S+ > (.+?)(?: \d+ms)?$/gm)]
 
   return {
     failed: failed.map((match) => match[1]),
