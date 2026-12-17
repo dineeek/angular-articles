@@ -5,6 +5,7 @@
   "compilerOptions": {
     "paths": {
       "call-state": ["./dist/call-state"],
+      "resource-places": ["./dist/resource-places"],
       "rxjs-traps": ["./dist/rxjs-traps"],
       "server-validation": ["./dist/server-validation"],
       "store-features": ["./dist/store-features"]
@@ -62,6 +63,12 @@
     },
     {
       "path": "./08-server-has-final-say/tsconfig.spec.json"
+    },
+    {
+      "path": "./20-where-to-create-a-resource/tsconfig.lib.json"
+    },
+    {
+      "path": "./20-where-to-create-a-resource/tsconfig.spec.json"
     }
   ]
 }

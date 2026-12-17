@@ -285,6 +285,42 @@
           }
         }
       }
+    },
+    "resource-places": {
+      "projectType": "library",
+      "root": "20-where-to-create-a-resource",
+      "sourceRoot": "20-where-to-create-a-resource/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "20-where-to-create-a-resource/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "20-where-to-create-a-resource/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "20-where-to-create-a-resource/tsconfig.spec.json"
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "20-where-to-create-a-resource/**/*.ts",
+              "20-where-to-create-a-resource/**/*.html"
+            ],
+            "eslintConfig": "20-where-to-create-a-resource/eslint.config.js"
+          }
+        }
+      }
     }
   }
 }

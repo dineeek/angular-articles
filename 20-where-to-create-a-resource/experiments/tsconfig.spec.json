@@ -1,0 +1,8 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../../out-tsc/resource-places-experiments",
+    "types": ["vitest/globals"]
+  },
+  "include": ["out/**/*.spec.ts"]
+}
