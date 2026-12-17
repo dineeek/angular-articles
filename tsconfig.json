@@ -6,6 +6,7 @@
     "paths": {
       "call-state": ["./dist/call-state"],
       "rxjs-traps": ["./dist/rxjs-traps"],
+      "server-validation": ["./dist/server-validation"],
       "store-features": ["./dist/store-features"]
     },
     "noImplicitOverride": true,
@@ -55,6 +56,12 @@
     },
     {
       "path": "./03-rxjs-traps/tsconfig.spec.json"
+    },
+    {
+      "path": "./08-server-has-final-say/tsconfig.lib.json"
+    },
+    {
+      "path": "./08-server-has-final-say/tsconfig.spec.json"
     }
   ]
 }

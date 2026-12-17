@@ -249,6 +249,42 @@
           }
         }
       }
+    },
+    "server-validation": {
+      "projectType": "library",
+      "root": "08-server-has-final-say",
+      "sourceRoot": "08-server-has-final-say/src",
+      "prefix": "lib",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "configurations": {
+            "production": {
+              "tsConfig": "08-server-has-final-say/tsconfig.lib.prod.json"
+            },
+            "development": {
+              "tsConfig": "08-server-has-final-say/tsconfig.lib.json"
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "test": {
+          "builder": "@angular/build:unit-test",
+          "options": {
+            "tsConfig": "08-server-has-final-say/tsconfig.spec.json"
+          }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "08-server-has-final-say/**/*.ts",
+              "08-server-has-final-say/**/*.html"
+            ],
+            "eslintConfig": "08-server-has-final-say/eslint.config.js"
+          }
+        }
+      }
     }
   }
 }
